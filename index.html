@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Click Circle Animation</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            background-color: black;
+        }
+
+        .circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+
+<body>
+
+<script>
+    const body = document.querySelector('body');
+
+    body.addEventListener('click', (e) => {
+
+        const circleElement = document.createElement('div');
+
+        circleElement.classList.add('circle');
+        circleElement.textContent = "Hi";
+
+        const color = ['red', 'blue', 'orange', 'green', 'pink', 'purple'];
+
+        circleElement.style.backgroundColor =
+            color[Math.floor(Math.random() * color.length)];
+
+        circleElement.style.top = `${e.clientY}px`;
+        circleElement.style.left = `${e.clientX}px`;
+
+        body.append(circleElement);
+
+        setTimeout(() => {
+            circleElement.remove();
+        }, 5000);
+
+    });
+</script>
+
+</body>
+</html>
